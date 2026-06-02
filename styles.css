@@ -1,0 +1,219 @@
+/* Базові налаштування */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 2rem 1rem;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.header-container h1 {
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #cbd5e1;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    transition: background-color 0.3s ease;
+    font-weight: 500;
+}
+
+nav a:hover {
+    background-color: #3498db;
+}
+
+main {
+    padding: 30px 20px;
+    flex: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Сітка та картки товарів */
+.products-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+    border-color: #3498db;
+}
+
+.card img {
+    max-width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.price {
+    font-weight: bold;
+    color: #e74c3c;
+    font-size: 1.4rem;
+}
+
+/* Дизайн сторінки "Про нас" */
+.about-page h2 { color: #1e3c72; margin-bottom: 15px; }
+.about-page p { margin-bottom: 15px; font-size: 1.05rem; }
+.about-page ul { margin-left: 20px; margin-bottom: 20px; }
+.about-page li { margin-bottom: 8px; }
+
+/* Форми */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 500px;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+input, textarea {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: inherit;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+button {
+    padding: 12px;
+    background: #1e3c72;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+button:hover { background: #2a5298; }
+
+.error-msg { color: #e74c3c; font-size: 0.85rem; display: none; }
+.error-msg.active { display: block; }
+.loading { text-align: center; font-size: 1.2rem; color: #455a64; margin: 40px 0; }
+
+/* Футер */
+footer {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    padding: 40px 20px 20px;
+    margin-top: 40px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    border-bottom: 1px solid #455a64;
+    padding-bottom: 30px;
+}
+
+.footer-section h4 {
+    /* ПОКРАЩЕНО: Світліший блакитний замість темного #3498db для кращого контрасту */
+    color: #85c1e9; 
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.footer-section p {
+    /* ПОКРАЩЕНО: Світліший текст замість тьмяного #bdc3c7 */
+    color: #e0e6ed; 
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    cursor: default;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.85rem;
+    /* ПОКРАЩЕНО: Світліший сірий текст, щоб Lighthouse не видавав помилку Contrast */
+    color: #e0e6ed; 
+}
+
+/* Планшети */
+@media (min-width: 768px) {
+    nav { flex-direction: row; justify-content: center; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-content { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Десктопи */
+@media (min-width: 1024px) {
+    .products-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* =========================================
+   ОПТИМІЗАЦІЯ ДОСТУПНОСТІ (ACCESSIBILITY) 
+   ========================================= */
+
+*:focus-visible {
+    outline: 3px solid #e74c3c !important;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
